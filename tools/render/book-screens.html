@@ -146,6 +146,24 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--a), var(--b
 .dots i { width: 40px; height: 7px; border-radius: 7px; background: rgba(255,255,255,.16); }
 .dots i.on { background: var(--a); box-shadow: 0 0 12px var(--a); }
 
+/* 05 IoT automations: the chip's own status screen on its board, and the loop it runs */
+.iot { display: grid; place-content: center; justify-items: center; gap: 54px;
+  background:
+    radial-gradient(70% 55% at 50% 40%, color-mix(in srgb, var(--a) 20%, transparent), transparent 72%),
+    repeating-linear-gradient(0deg, transparent 0 58px, rgba(255,255,255,.035) 58px 60px),
+    repeating-linear-gradient(90deg, transparent 0 58px, rgba(255,255,255,.035) 58px 60px),
+    #05090a; }
+.iot .board { width: 760px; padding: 36px 44px 40px; border-radius: 34px;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(127,214,255,.10), transparent 60%), linear-gradient(160deg, #0f1d1a, #060c0b 62%);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.08), 0 0 0 2px rgba(255,255,255,.09), 0 50px 90px -30px #000, 0 0 140px -30px color-mix(in srgb, var(--b) 45%, transparent); }
+.iot .pins { display: flex; justify-content: center; gap: 74px; margin: 0 0 30px; font: 500 26px/1 "Geist Mono", monospace; letter-spacing: .1em; color: #8ea39a; }
+.iot .pins span { display: grid; justify-items: center; gap: 12px; }
+.iot .pins span::before { content: ""; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f4e3a1, #b58d2c 70%); box-shadow: 0 0 0 4px rgba(0,0,0,.6); }
+.iot .oled { position: relative; overflow: hidden; border-radius: 10px; background: #000; box-shadow: 0 0 0 14px #040505, 0 0 0 16px rgba(255,255,255,.1); }
+.iot .oled img { display: block; width: 100%; height: auto; image-rendering: pixelated; filter: drop-shadow(0 0 8px rgba(127,214,255,.45)); }
+.iot .oled::after { content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,.10), transparent 40%); }
+.iot .chipname { margin: 34px 0 0; text-align: center; font: 500 26px/1 "Geist Mono", monospace; letter-spacing: .16em; color: #9cb0a7; }
+
 /* The back cover: a blurb, a colophon and a barcode, as a book's back has */
 .blurb { display: grid; gap: 30px; padding-left: 34px; border-left: 4px solid color-mix(in srgb, var(--a) 70%, transparent); }
 .blurb p:first-child { margin: 0; font: italic 400 78px/1.06 "Instrument Serif", serif; color: #fff; letter-spacing: -.01em; }
@@ -161,11 +179,11 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--a), var(--b
 
 <!-- ── The cover: what you see before the book opens ── -->
 <section class="screen cover" id="cover" style="--a:#6ff0a6;--b:#7fd6ff">
-  <div class="bar"><span>Pruitt Colon</span><span class="live"><i></i>Four cards</span></div>
+  <div class="bar"><span>Pruitt Colon</span><span class="live"><i></i>Five cards</span></div>
   <div>
-    <p class="mono dim" style="margin:0 0 40px;font-size:34px;letter-spacing:.14em">VOX · EVEN G1 · PODCAST · LEARN</p>
+    <p class="mono dim" style="margin:0 0 40px;font-size:34px;letter-spacing:.14em">VOX · G1 · PODCAST · LEARN · IOT</p>
     <h1 style="font-size:184px;line-height:.92">The Tech<br><em>Stack.</em></h1>
-    <p class="big" style="margin-top:56px;font-size:64px;line-height:1.2">Forget nothing.<br>Learn anything.<br>Build anywhere.</p>
+    <p class="big" style="margin-top:56px;font-size:64px;line-height:1.2">Forget nothing.<br>Learn anything.<br>Build anywhere.<br>Automate the rest.</p>
   </div>
   <div class="foot-line"><i></i><span class="mono">Tap to open</span></div>
 </section>
@@ -176,7 +194,7 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--a), var(--b
   <div class="frame"><img src="book-stills/vox.webp" alt=""></div>
   <p class="cap">Forget nothing. Share nothing.</p>
   <ul class="points"><li>Live transcription</li><li>Who said what</li><li>100% on your phone</li></ul>
-  <div class="foot"><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span><span>01 / 05</span></div>
+  <div class="foot"><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span><span>01 / 06</span></div>
 </section>
 
 <section class="screen ui" id="ui-0" style="--a:#6ff0a6;--b:#7fd6ff">
@@ -204,7 +222,7 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--a), var(--b
   <div class="frame"><img src="../../assets/img/g1-desk.webp" alt=""></div>
   <p class="cap">Your computer, one look away.</p>
   <ul class="points"><li>Custom firmware</li><li>Linux desktop</li><li>AI at the keys</li></ul>
-  <div class="foot"><span class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></span><span>02 / 05</span></div>
+  <div class="foot"><span class="dots"><i></i><i class="on"></i><i></i><i></i><i></i><i></i></span><span>02 / 06</span></div>
 </section>
 
 <section class="screen ui" id="ui-1" style="--a:#7fd6ff;--b:#6ff0a6">
@@ -230,7 +248,7 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--a), var(--b
   <div class="frame"><img src="book-stills/podcast.webp" alt=""></div>
   <p class="cap">The employee handbook, now with a plot.</p>
   <ul class="points"><li>Any subject</li><li>Two natural voices</li><li>Your level</li></ul>
-  <div class="foot"><span class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></span><span>03 / 05</span></div>
+  <div class="foot"><span class="dots"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></span><span>03 / 06</span></div>
 </section>
 
 <section class="screen ui" id="ui-2" style="--a:#b9a4ff;--b:#7fd6ff">
@@ -257,7 +275,7 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--a), var(--b
   <div class="frame"><img src="book-stills/learn.webp" alt=""></div>
   <p class="cap">Don’t get it? Ask, right then and there.</p>
   <ul class="points"><li>Lessons at your level</li><li>Answer out loud</li><li>Points + streaks</li></ul>
-  <div class="foot"><span class="dots"><i></i><i></i><i></i><i class="on"></i><i></i></span><span>04 / 05</span></div>
+  <div class="foot"><span class="dots"><i></i><i></i><i></i><i class="on"></i><i></i><i></i></span><span>04 / 06</span></div>
 </section>
 
 <section class="screen ui" id="ui-3" style="--a:#ffc977;--b:#6ff0a6">
@@ -283,6 +301,38 @@ h1 em { font-style: normal; background: linear-gradient(90deg, var(--a), var(--b
       <div><span>Missed ones</span><b>back in 3</b></div>
     </div>
   </div>
+</section>
+
+<!-- ── Spread 5: IoT automations ── -->
+<section class="screen media" id="media-4" style="--a:#ff8fb1;--b:#7fd6ff">
+  <div class="bar"><span>05 · IoT automations</span><span class="live"><i></i>On the wall</span></div>
+  <div class="frame iot">
+    <div class="board">
+      <p class="pins"><span>GND</span><span>VCC</span><span>SCL</span><span>SDA</span></p>
+      <div class="oled"><img src="book-stills/iot-face.png" alt=""></div>
+      <p class="chipname">ESP32 · WI-FI · OTA</p>
+    </div>
+  </div>
+  <p class="cap">Some chores should do themselves.</p>
+  <ul class="points"><li>ESP32 firmware</li><li>Alexa + robot vacuum</li><li>Phone alerts</li></ul>
+  <div class="foot"><span class="dots"><i></i><i></i><i></i><i></i><i class="on"></i><i></i></span><span>05 / 06</span></div>
+</section>
+
+<section class="screen ui" id="ui-4" style="--a:#ff8fb1;--b:#7fd6ff">
+  <div class="bar"><span>05 · IoT automations</span><span class="live"><i></i>Armed</span></div>
+  <div class="title">
+    <h1 style="font-size:112px">IoT<br><em>automations.</em></h1>
+    <p class="pitch">A <b>sensor</b>, a <b>chip</b> and a <b>voice assistant</b>, wired so a chore runs itself. Your phone hears only what matters.</p>
+  </div>
+  <div class="panel term">
+    <div class="term__top"><i></i><i></i><i></i><span class="mono">serial · esp32</span><span class="tag">Example</span></div>
+<pre><span class="ln"><span class="d">14:02</span> motion · visit 3</span><span class="ln"><span class="d">14:09</span> quiet for 5 min</span><span class="ln"><span class="d">14:09</span> <span class="u">→ Alexa: start vacuum</span></span><span class="ln ok">✓ Cleaned. Phone told.</span><span class="ln"><span class="p">listening</span> <b class="cur"></b></span></pre>
+  </div>
+  <ol class="stack">
+    <li><b>01</b>Sense<span>motion sensor</span></li>
+    <li><b>02</b>Decide<span>ESP32 · C++</span></li>
+    <li><b>03</b>Act<span>Alexa + vacuum</span></li>
+  </ol>
 </section>
 
 <!-- ── The back cover: the book closed again, seen from the back ── -->

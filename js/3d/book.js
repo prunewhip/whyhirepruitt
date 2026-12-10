@@ -2,8 +2,8 @@
  * What I've built: The Tech Stack, a book of glass cards that turn on an unseen axis, a generated model live in WebGL,
  * animated throughout. It is the book from tools/render/book.py (whose path-traced stills stand in when WebGL can't): every
  * page a slab of black glass with a chrome rim and a screen in each face. It waits closed on its cover, opens (the
- * cover alone turns, as in a real book) onto Vox Amelior, then turns one page per tool: Linux, the podcast, Vox Learn,
- * and at the end it closes again and turns to show its back cover: and more to come.
+ * cover alone turns, as in a real book) onto Vox Amelior, then turns one page per tool: Even G1, the podcast, Vox Learn,
+ * IoT automations, and at the end it closes again and turns to show its back cover: and more to come.
  *
  * The motion graphics:
  *   - the screens are alive: each powers on behind a scan line as it comes into view, then its waveforms move, its
@@ -47,7 +47,7 @@ const COVER = { w: SW + 0.06, h: SH + 0.08, t: 0.055 };
 const FLOOR_Y = -COVER.h / 2 - 0.002;
 // The film's square on the first left-hand screen: 880 px at (60, 200) in the 1000 × 1600 picture
 const FILM = { size: SCW * 0.88, y: (0.5 - 640 / TEX_H) * SCH, r: SCW * 0.04 };
-const LAST = 4; // 0..3: the four tools, open; 4: the end, the book closed again and turned to show its back cover
+const LAST = 5; // 0..4: the five tools, open; 5: the end, the book closed again and turned to show its back cover
 const PAGE_BG = 0x050807; // the page behind the canvas (--paper)
 const CYAN = new THREE.Color(0x7fd6ff);
 const GREEN = new THREE.Color(0x6ff0a6);
@@ -521,7 +521,8 @@ export async function createBook(canvas, { screens, version = '', film = null, c
   const stage = createStage(canvas, { fov: 30, exposure: 1.0, honorReducedMotion: false });
   const { scene, camera, renderer } = stage;
   renderer.setClearColor(PAGE_BG, 1);
-  const names = ['cover', 'ui-0', 'ui-1', 'ui-2', 'ui-3', 'media-0', 'media-1', 'media-2', 'media-3', 'back'];
+  const cards = Array.from({ length: LAST }, (_, i) => i);
+  const names = ['cover', ...cards.map((i) => `ui-${i}`), ...cards.map((i) => `media-${i}`), 'back'];
   const tex = {};
   const [spec] = await Promise.all([
     fetch(`${screens}live.json${v}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
@@ -566,7 +567,7 @@ export async function createBook(canvas, { screens, version = '', film = null, c
   scene.add(rig);
 
   // ── The pages, as in a real book: CL, the front cover (its face is what you see while it's closed; its inside,
-  // media-0, is the first left-hand page, so opening turns the cover alone); P0..P3, the pages that turn (the last
+  // media-0, is the first left-hand page, so opening turns the cover alone); P0..P4, the pages that turn (the last
   // one's back, end-0, opens the last spread); CR, the back cover, end-1 inside. The covers are a little larger ──
   const pages = {};
   const faces = {}; // "P1:front" → { fx, since }
@@ -612,7 +613,7 @@ export async function createBook(canvas, { screens, version = '', film = null, c
   }
   // Each open spread: its words on the left (the back of the card before), its picture on the right (the card's face)
   page('CL', { front: 'cover', back: 'ui-0', cover: true });
-  for (let i = 0; i < 4; i++) page(`P${i}`, { front: `media-${i}`, back: i < 3 ? `ui-${i + 1}` : null });
+  for (let i = 0; i < LAST; i++) page(`P${i}`, { front: `media-${i}`, back: i < LAST - 1 ? `ui-${i + 1}` : null });
   page('CR', { back: 'back', cover: true });
 
   // ── Motion graphics: the trail of light (two, so one can fade while the next page starts), the sparks ──
@@ -656,16 +657,16 @@ export async function createBook(canvas, { screens, version = '', film = null, c
   const pose = (side, j) => (side > 0
     ? [-A + j * D, j * SP * Math.sin(A), j * SP * Math.cos(A)]
     : [-(Math.PI - A) - j * D, -j * SP * Math.sin(A), j * SP * Math.cos(A)]);
-  // Spread k (0..3) open; k = -1: closed on its cover, everything on the right; k = LAST: closed again at the end,
+  // Spread k (0..LAST-1) open; k = -1: closed on its cover, everything on the right; k = LAST: closed again at the end,
   // everything on the left, the back cover on top
   const SPREADS = new Map();
   const spread = (k) => {
     if (SPREADS.has(k)) return SPREADS.get(k);
     const left = k < 0 ? [] : k >= LAST
-      ? ['CR', 'P3', 'P2', 'P1', 'P0', 'CL']
+      ? ['CR', ...cards.map((i) => `P${LAST - 1 - i}`), 'CL']
       : [...Array.from({ length: k }, (_, i) => `P${k - 1 - i}`), 'CL'];
     const right = k < 0
-      ? ['CL', 'P0', 'P1', 'P2', 'P3', 'CR']
+      ? ['CL', ...cards.map((i) => `P${i}`), 'CR']
       : k >= LAST ? [] : [...Array.from({ length: LAST - k }, (_, i) => `P${k + i}`), 'CR'];
     const s = {};
     left.forEach((n, j) => { s[n] = pose(-1, j); });
@@ -675,8 +676,8 @@ export async function createBook(canvas, { screens, version = '', film = null, c
   };
 
   // Closing at the end: when, within that last turn, the last card and then the back cover make their moves
-  const CLOSING = { P3: [0, 0.68], CR: [0.32, 1] };
-  let pos = -1; // -1 closed, 0..3 the spreads, LAST closed again at the back; fractional mid-turn
+  const CLOSING = { [`P${LAST - 1}`]: [0, 0.68], CR: [0.32, 1] };
+  let pos = -1; // -1 closed, 0..LAST-1 the spreads, LAST closed again at the back; fractional mid-turn
   let goal = pos;
   let dragFrom = null; // a page turned by hand: the spread it started from, and where the finger has it
   let dragTo = 0;

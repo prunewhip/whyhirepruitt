@@ -29,7 +29,7 @@
   <link rel="preload" href="assets/fonts/geist-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/design-system.css">
   <link rel="stylesheet" href="css/pages/home.css">
-  <link rel="stylesheet" href="css/pages/hx.css?v=44">
+  <link rel="stylesheet" href="css/pages/hx.css?v=47">
 
   <script>
     document.documentElement.classList.add('js');
@@ -141,18 +141,19 @@
           <!-- The pages by name, above the book, so they stay in sight while it turns -->
           <ol class="hx-book__tabs">
             <li><button class="hx-book__tab" type="button" data-go="0" aria-current="true"><span class="mono">01</span> <span class="hx-book__long">Vox Amelior</span><span class="hx-book__short" aria-hidden="true">Vox</span></button></li>
-            <li><button class="hx-book__tab" type="button" data-go="1"><span class="mono">02</span> Even G1</button></li>
+            <li><button class="hx-book__tab" type="button" data-go="1"><span class="mono">02</span> <span class="hx-book__long">Even G1</span><span class="hx-book__short" aria-hidden="true">G1</span></button></li>
             <li><button class="hx-book__tab" type="button" data-go="2"><span class="mono">03</span> Podcast</button></li>
             <li><button class="hx-book__tab" type="button" data-go="3"><span class="mono">04</span> <span class="hx-book__long">Vox Learn</span><span class="hx-book__short" aria-hidden="true">Learn</span></button></li>
-            <li><button class="hx-book__tab" type="button" data-go="4"><span class="mono">05</span> <span class="hx-book__long">More to come</span><span class="hx-book__short" aria-hidden="true">More</span></button></li>
+            <li><button class="hx-book__tab" type="button" data-go="4"><span class="mono">05</span> <span class="hx-book__long">IoT automations</span><span class="hx-book__short" aria-hidden="true">IoT</span></button></li>
+            <li><button class="hx-book__tab" type="button" data-go="5"><span class="mono">06</span> <span class="hx-book__long">More to come</span><span class="hx-book__short" aria-hidden="true">More</span></button></li>
           </ol>
           <!-- The book, live in WebGL (js/3d/book.js): it opens from its cover onto Vox Amelior and turns a page per
                tool. The stills are the same book path-traced (tools/render/book.py), one per spread: the first paint,
                and the whole show where WebGL can't run. The video is the Vox film's source; it plays on the first
                left-hand screen, never on its own -->
           <div class="hx-book__stage" data-book-stage>
-            <div class="hx-book__figure" role="img" data-book data-screens="assets/img/book/screen-" data-v="45"
-              data-stills="assets/img/book/f00.webp assets/img/book/f14.webp assets/img/book/f28.webp assets/img/book/f42.webp"
+            <div class="hx-book__figure" role="img" data-book data-screens="assets/img/book/screen-" data-v="47"
+              data-stills="assets/img/book/f00.webp assets/img/book/f14.webp assets/img/book/f28.webp assets/img/book/f42.webp assets/img/book/f56.webp"
               aria-label="A book of glass screens on a polished hinge, open at Vox Amelior: its film plays on the left page; the right page reads Transcription and memory suite, with an example question and its answer.">
               <picture>
                 <source media="(max-width: 699px)" srcset="assets/img/book/closed-phone.webp" width="864" height="800">
@@ -168,12 +169,12 @@
             <button class="hx-book__learn" type="button" data-book-learn><i></i><span>Learn more</span><svg aria-hidden="true"><use href="#i-arrow" /></svg></button>
           </div>
 
-          <h3 class="hx-book__name"><span class="mono">Four cards · one idea</span><span>The Tech <em>Stack.</em></span></h3>
+          <h3 class="hx-book__name"><span class="mono">Five cards · one idea</span><span>The Tech <em>Stack.</em></span></h3>
 
           <div class="hx-book__nav">
             <div class="hx-strip__nav">
               <button class="hx-arrow hx-arrow--prev" type="button" aria-label="Previous page" data-strip-prev><svg aria-hidden="true"><use href="#i-arrow" /></svg></button>
-              <p class="hx-strip__count mono" data-strip-count>01 / 05</p>
+              <p class="hx-strip__count mono" data-strip-count>01 / 06</p>
               <span class="hx-strip__track" aria-hidden="true"><i data-strip-bar><b class="hx-flip__fill"></b></i></span>
               <button class="hx-arrow hx-deck__pause" type="button" aria-label="Stop turning the pages" aria-pressed="false" data-deck-pause><svg class="i-pause" aria-hidden="true"><use href="#i-pause" /></svg><svg class="i-play" aria-hidden="true"><use href="#i-play" /></svg></button>
               <button class="hx-arrow" type="button" aria-label="Next page" data-strip-next><svg aria-hidden="true"><use href="#i-arrow" /></svg></button>
@@ -181,7 +182,7 @@
           </div>
 
           <div class="hx-book__copy" data-strip-stage>
-            <article class="hx-page" role="group" aria-roledescription="slide" aria-label="1 of 5: Vox Amelior" id="built-1" data-dwell="24"
+            <article class="hx-page" role="group" aria-roledescription="slide" aria-label="1 of 6: Vox Amelior" id="built-1" data-dwell="24"
               data-alt="A book of glass cards, open at Vox Amelior: on the left, Transcription and memory suite, with an example question and its answer; on the right, its film, opening on an example question about your day and its answer, under Forget nothing, share nothing.">
               <p class="hx-panel__meta mono">01 · Vox Amelior · Android</p>
               <h3 class="hx-panel__title">Transcription &amp; <em>memory suite.</em></h3>
@@ -197,7 +198,7 @@
               </div>
             </article>
 
-            <article class="hx-page" role="group" aria-roledescription="slide" aria-label="2 of 5: Even G1" id="built-2" hidden
+            <article class="hx-page" role="group" aria-roledescription="slide" aria-label="2 of 6: Even G1" id="built-2" hidden
               data-alt="The book, open at Even G1: on the left, A computer in smart glasses, over an example terminal where frontier AI edits two files; on the right, the Even G1 glasses with a Linux desktop in each lens, under Your computer, one look away.">
               <p class="hx-panel__meta mono">02 · Vox · Kotlin + C++ · Android</p>
               <h3 class="hx-panel__title">A computer in <em>smart glasses.</em></h3>
@@ -212,7 +213,7 @@
               </div>
             </article>
 
-            <article class="hx-page" role="group" aria-roledescription="slide" aria-label="3 of 5: The podcast" id="built-3" hidden
+            <article class="hx-page" role="group" aria-roledescription="slide" aria-label="3 of 6: The podcast" id="built-3" hidden
               data-alt="The book, open at Vox Podcasts: on the left, Make your own podcast, an example player for Northwind, explained, episode 3, with two hosts; on the right, the example episode playing, under The employee handbook, now with a plot.">
               <p class="hx-panel__meta mono">03 · Vox Podcasts · AI + Kokoro</p>
               <h3 class="hx-panel__title">Make your own <em>podcast.</em></h3>
@@ -227,7 +228,7 @@
               </div>
             </article>
 
-            <article class="hx-page" role="group" aria-roledescription="slide" aria-label="4 of 5: Vox Learn" id="built-4" hidden
+            <article class="hx-page" role="group" aria-roledescription="slide" aria-label="4 of 6: Vox Learn" id="built-4" hidden
               data-alt="The book, open at Vox Learn: on the left, Learn anything, out loud, an example question, what’s a chargeback?, answered out loud for 40 points; on the right, example subjects to learn, under Don’t get it? Ask, right then and there.">
               <p class="hx-panel__meta mono">04 · Vox Learn · AI + Parakeet</p>
               <h3 class="hx-panel__title">Learn anything, <em>out loud.</em></h3>
@@ -242,9 +243,23 @@
               </div>
             </article>
 
-            <article class="hx-page" role="group" aria-roledescription="slide" aria-label="5 of 5: And more to come" id="built-5" hidden
+            <article class="hx-page" role="group" aria-roledescription="slide" aria-label="5 of 6: IoT automations" id="built-5" hidden
+              data-alt="The book, open at IoT automations: on the left, an example serial log where a motion sensor sees a visit, waits five quiet minutes and tells Alexa to start the robot vacuum; on the right, the chip's own screen on its board, a pixel face saying vroom vroom, under Some chores should do themselves.">
+              <p class="hx-panel__meta mono">05 · IoT automations · ESP32 + Alexa</p>
+              <h3 class="hx-panel__title">IoT <em>automations.</em></h3>
+              <p class="hx-panel__text">A sensor notices. A chip decides. A voice assistant acts. Your phone hears about
+                it only when it matters. The first one starts the robot vacuum once the pet corner has gone quiet,
+                so a chore nobody remembers simply happens.</p>
+              <p class="hx-frontier"><span class="hx-frontier__tag mono">Wired to the frontier</span> AI writes the
+                firmware, the cloud call and the phone app, so every new model makes the next automation quicker to build.</p>
+              <div class="hx-panel__actions">
+                <button class="btn btn--primary btn--sm" type="button" data-more="more-5">More on IoT automations <svg aria-hidden="true"><use href="#i-arrow" /></svg></button>
+              </div>
+            </article>
+
+            <article class="hx-page" role="group" aria-roledescription="slide" aria-label="6 of 6: And more to come" id="built-6" hidden
               data-alt="The book, closed again and turned to show its back cover, like a real book’s: And more to come, a blurb that reads the last page isn’t written yet, and a barcode marked to be continued.">
-              <p class="hx-panel__meta mono">05 · Epilogue · to be continued</p>
+              <p class="hx-panel__meta mono">06 · Epilogue · to be continued</p>
               <h3 class="hx-panel__title">And more <em>to come.</em></h3>
               <p class="hx-panel__text">Most things you build start ageing the day they ship. These start improving. Every
                 card is wired to the frontier, so today’s best model is tomorrow’s baseline, and each new one arrives as a
@@ -252,7 +267,7 @@
               <p class="hx-frontier"><span class="hx-frontier__tag mono">To be continued</span> By the next model, and
                 the one after that.</p>
               <div class="hx-panel__actions">
-                <button class="btn btn--primary btn--sm" type="button" data-more="more-5">Learn more <svg aria-hidden="true"><use href="#i-arrow" /></svg></button>
+                <button class="btn btn--primary btn--sm" type="button" data-more="more-6">Learn more <svg aria-hidden="true"><use href="#i-arrow" /></svg></button>
                 <a class="btn btn--ghost btn--sm" href="#contact">Write the next chapter with me <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
               </div>
             </article>
@@ -669,12 +684,101 @@
       </div>
     </dialog>
 
-    <dialog class="hx-more" id="more-5" aria-labelledby="more-5-title">
+    <!-- 05 · IoT automations: built to be skimmed. The bold line of each block carries it; the rest is detail -->
+    <dialog class="hx-more hx-iot" id="more-5" aria-labelledby="more-5-title">
       <div class="hx-more__panel">
         <button class="hx-more__close" type="button" aria-label="Close" data-more-close><svg aria-hidden="true"><use href="#i-close" /></svg></button>
         <header class="hx-more__head">
-          <p class="eyebrow">05 · Epilogue</p>
-          <h2 class="hx-more__title" id="more-5-title">And more <em>to come.</em></h2>
+          <p class="eyebrow">05 · IoT automations</p>
+          <h2 class="hx-more__title" id="more-5-title">Some chores should <em>do themselves.</em></h2>
+        </header>
+
+        <div class="hx-iot__top">
+          <figure class="hx-oled">
+            <div class="hx-oled__board">
+              <p class="hx-oled__pins mono" aria-hidden="true"><span>GND</span><span>VCC</span><span>SCL</span><span>SDA</span></p>
+              <div class="hx-oled__glass">
+                <img class="hx-oled__strip" src="assets/img/iot/oled-faces.webp" width="384" height="768" loading="lazy"
+                  alt="The chip’s own status screen: a pixel face that counts visits, says hi to the cat, watches the vacuum go, and wears sunglasses while paused.">
+              </div>
+              <p class="hx-oled__chip mono" aria-hidden="true">ESP32 · Wi-Fi · OTA</p>
+            </div>
+            <figcaption class="mono">Its status screen, frame by frame</figcaption>
+          </figure>
+          <dl class="hx-sum hx-sum--stack">
+            <div><dt class="mono">What</dt><dd>A motion sensor, an ESP32 and Alexa: the robot vacuum runs after five quiet minutes.</dd></div>
+            <div><dt class="mono">Why</dt><dd>Nobody remembers that chore. Now nobody has to.</dd></div>
+            <div><dt class="mono">Frontier</dt><dd>AI wrote all three layers fast. I chose the chore, wired the board and found the faults.</dd></div>
+          </dl>
+        </div>
+
+        <section class="hx-read">
+          <p class="hx-read__kick mono">Then and now</p>
+          <h3 class="hx-read__title">It used to take <em>three trades.</em></h3>
+          <div class="hx-then">
+            <div class="hx-then__card">
+              <p class="hx-then__tag mono">Then</p>
+              <p class="hx-then__line">Three specialists for one chore.</p>
+              <p class="hx-then__chips mono"><s>Firmware · C++</s><s>Cloud · TLS + APIs</s><s>Phone · Android</s></p>
+              <p class="hx-then__text">Nobody hires three people for one chore, so the chore stayed a chore.</p>
+            </div>
+            <div class="hx-then__card hx-then__card--now">
+              <p class="hx-then__tag mono">Now</p>
+              <p class="hx-then__line">One person who sees the whole road.</p>
+              <p class="hx-then__chips mono"><span>Firmware</span><span>Cloud</span><span>Phone</span></p>
+              <p class="hx-then__text">Seven years building the roads signals travel. Now I build what travels on them.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="hx-read hx-arch">
+          <p class="hx-read__kick mono">How it works</p>
+          <h3 class="hx-read__title">Sense. Decide. Act. <em>Speak up only when it matters.</em></h3>
+          <ol class="hx-flow" role="list">
+            <li><span class="hx-flow__n mono">01</span><b>Sense</b><span class="hx-flow__text">A motion sensor watches the corner. The chip tests its wire every 10 seconds.</span><span class="hx-flow__chips mono"><span>PIR sensor</span></span></li>
+            <li><span class="hx-flow__n mono">02</span><b>Decide</b><span class="hx-flow__text">An ESP32 applies your rules: wait for quiet, once an hour at most, never at night.</span><span class="hx-flow__chips mono"><span>ESP32</span><span>C++</span></span></li>
+            <li><span class="hx-flow__n mono">03</span><b>Act</b><span class="hx-flow__text">An encrypted call fires an Alexa routine, and the robot vacuum starts.</span><span class="hx-flow__chips mono"><span>TLS</span><span>Voice Monkey</span><span>Alexa</span></span></li>
+            <li><span class="hx-flow__n mono">04</span><b>Tell</b><span class="hx-flow__text">A home-only Android app gets each update live; the chip’s screen shows a face.</span><span class="hx-flow__chips mono"><span>Android</span><span>Server-Sent Events</span><span>OLED</span></span></li>
+          </ol>
+        </section>
+
+        <section class="hx-read">
+          <p class="hx-read__kick mono">On the bench</p>
+          <h3 class="hx-read__title">AI writes fast. <em>Hardware tells the truth.</em></h3>
+          <div class="hx-notes">
+            <p><b>The Wi-Fi that kept dropping.</b> 40% packet loss on a strong signal: a weak charger couldn’t feed the radio. Lower transmit power: 0% loss.</p>
+            <p><b>The motion that never stopped.</b> Power and ground were swapped at the sensor. Now the chip checks its own wire.</p>
+            <p><b>The screen that said yes and stayed dark.</b> Its power lead sat on a data pin and faked a reply. Now the firmware tries every safe pin pair.</p>
+          </div>
+        </section>
+
+        <section class="hx-read">
+          <p class="hx-read__kick mono">Same pattern, next chores · ideas, not built yet</p>
+          <ul class="hx-ideas" role="list">
+            <li><b>Leak sensor</b> under the sink: an alert before the cabinet floods.</li>
+            <li><b>Mailbox switch</b>: “the mail’s here”, and no more wasted trips.</li>
+            <li><b>Planter probe</b>: a small pump, and a note when the tank runs low.</li>
+          </ul>
+        </section>
+
+        <ul class="hx-built mono" role="list" aria-label="Built right">
+          <li>Nothing reachable from the internet</li>
+          <li>No passwords or keys in the code</li>
+          <li>Updates over Wi-Fi, with a password</li>
+          <li>CI builds the firmware, app and simulator</li>
+        </ul>
+        <div class="hx-more__actions">
+          <a class="btn btn--primary btn--sm" href="#contact">Automate something with me <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="hx-more" id="more-6" aria-labelledby="more-6-title">
+      <div class="hx-more__panel">
+        <button class="hx-more__close" type="button" aria-label="Close" data-more-close><svg aria-hidden="true"><use href="#i-close" /></svg></button>
+        <header class="hx-more__head">
+          <p class="eyebrow">06 · Epilogue</p>
+          <h2 class="hx-more__title" id="more-6-title">And more <em>to come.</em></h2>
         </header>
         <figure class="hx-film">
           <div class="hx-film__frame">
@@ -725,6 +829,7 @@
               <li>Even G1: frontier AI does the building.</li>
               <li>The podcast: AI writes every script.</li>
               <li>Vox Learn: tomorrow’s model teaches tomorrow’s class.</li>
+              <li>IoT automations: each new model makes the next one quicker to build.</li>
             </ol>
           </section>
           <section>
