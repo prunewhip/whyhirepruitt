@@ -250,8 +250,8 @@
               <p class="hx-panel__text">A sensor notices. A chip decides. A voice assistant acts. Your phone hears about
                 it only when it matters. The first one starts the robot vacuum once the pet corner has gone quiet,
                 so a chore nobody remembers simply happens.</p>
-              <p class="hx-frontier"><span class="hx-frontier__tag mono">Wired to the frontier</span> AI writes the
-                firmware, the cloud call and the phone app, so every new model makes the next automation quicker to build.</p>
+              <p class="hx-frontier"><span class="hx-frontier__tag mono">Wired to the frontier</span> Automation used to
+                need a specialist. Now you learn on the fly, and a $10 edge device handles the basics.</p>
               <div class="hx-panel__actions">
                 <button class="btn btn--primary btn--sm" type="button" data-more="more-5">More on IoT automations <svg aria-hidden="true"><use href="#i-arrow" /></svg></button>
               </div>
@@ -684,7 +684,7 @@
       </div>
     </dialog>
 
-    <!-- 05 · IoT automations: built to be skimmed. The bold line of each block carries it; the rest is detail -->
+    <!-- 05 · IoT automations: the idea, kept general -->
     <dialog class="hx-more hx-iot" id="more-5" aria-labelledby="more-5-title">
       <div class="hx-more__panel">
         <button class="hx-more__close" type="button" aria-label="Close" data-more-close><svg aria-hidden="true"><use href="#i-close" /></svg></button>
@@ -699,74 +699,59 @@
               <p class="hx-oled__pins mono" aria-hidden="true"><span>GND</span><span>VCC</span><span>SCL</span><span>SDA</span></p>
               <div class="hx-oled__glass">
                 <img class="hx-oled__strip" src="assets/img/iot/oled-faces.webp" width="384" height="768" loading="lazy"
-                  alt="The chip’s own status screen: a pixel face that counts visits, says hi to the cat, watches the vacuum go, and wears sunglasses while paused.">
+                  alt="A $10 chip’s own little screen: a pixel face that changes as it works.">
               </div>
-              <p class="hx-oled__chip mono" aria-hidden="true">ESP32 · Wi-Fi · OTA</p>
+              <p class="hx-oled__chip mono" aria-hidden="true">ESP32 · Wi-Fi · about $10</p>
             </div>
-            <figcaption class="mono">Its status screen, frame by frame</figcaption>
+            <figcaption class="mono">A $10 board, showing its work</figcaption>
           </figure>
           <dl class="hx-sum hx-sum--stack">
-            <div><dt class="mono">What</dt><dd>A motion sensor, an ESP32 and Alexa: the robot vacuum runs after five quiet minutes.</dd></div>
-            <div><dt class="mono">Why</dt><dd>Nobody remembers that chore. Now nobody has to.</dd></div>
-            <div><dt class="mono">Frontier</dt><dd>AI wrote all three layers fast. I chose the chore, wired the board and found the faults.</dd></div>
+            <div><dt class="mono">Before AI</dt><dd>Adding an automation took a specialist.</dd></div>
+            <div><dt class="mono">Now</dt><dd>You can learn on the fly, with AI explaining each step.</dd></div>
+            <div><dt class="mono">Cost</dt><dd>A $10 edge device is enough for basic automations that save everyone time.</dd></div>
           </dl>
         </div>
 
         <section class="hx-read">
           <p class="hx-read__kick mono">Then and now</p>
-          <h3 class="hx-read__title">It used to take <em>three trades.</em></h3>
+          <h3 class="hx-read__title">From hiring a specialist to <em>learning on the fly.</em></h3>
           <div class="hx-then">
             <div class="hx-then__card">
-              <p class="hx-then__tag mono">Then</p>
-              <p class="hx-then__line">Three specialists for one chore.</p>
-              <p class="hx-then__chips mono"><s>Firmware · C++</s><s>Cloud · TLS + APIs</s><s>Phone · Android</s></p>
-              <p class="hx-then__text">Nobody hires three people for one chore, so the chore stayed a chore.</p>
+              <p class="hx-then__tag mono">Before AI</p>
+              <p class="hx-then__line">You needed a specialist.</p>
+              <p class="hx-then__chips mono"><s>Hardware</s><s>Code</s><s>Cloud</s></p>
+              <p class="hx-then__text">If you didn’t know the trade, the chore stayed a chore.</p>
             </div>
             <div class="hx-then__card hx-then__card--now">
               <p class="hx-then__tag mono">Now</p>
-              <p class="hx-then__line">One person who sees the whole road.</p>
-              <p class="hx-then__chips mono"><span>Firmware</span><span>Cloud</span><span>Phone</span></p>
-              <p class="hx-then__text">Seven years building the roads signals travel. Now I build what travels on them.</p>
+              <p class="hx-then__line">You learn as you build.</p>
+              <p class="hx-then__chips mono"><span>Hardware</span><span>Code</span><span>Cloud</span></p>
+              <p class="hx-then__text">The more you understand, the more you can build.</p>
             </div>
           </div>
         </section>
 
         <section class="hx-read hx-arch">
-          <p class="hx-read__kick mono">How it works</p>
-          <h3 class="hx-read__title">Sense. Decide. Act. <em>Speak up only when it matters.</em></h3>
+          <p class="hx-read__kick mono">What $10 can do</p>
+          <h3 class="hx-read__title">Small chips. <em>Time back for everyone.</em></h3>
           <ol class="hx-flow" role="list">
-            <li><span class="hx-flow__n mono">01</span><b>Sense</b><span class="hx-flow__text">A motion sensor watches the corner. The chip tests its wire every 10 seconds.</span><span class="hx-flow__chips mono"><span>PIR sensor</span></span></li>
-            <li><span class="hx-flow__n mono">02</span><b>Decide</b><span class="hx-flow__text">An ESP32 applies your rules: wait for quiet, once an hour at most, never at night.</span><span class="hx-flow__chips mono"><span>ESP32</span><span>C++</span></span></li>
-            <li><span class="hx-flow__n mono">03</span><b>Act</b><span class="hx-flow__text">An encrypted call fires an Alexa routine, and the robot vacuum starts.</span><span class="hx-flow__chips mono"><span>TLS</span><span>Voice Monkey</span><span>Alexa</span></span></li>
-            <li><span class="hx-flow__n mono">04</span><b>Tell</b><span class="hx-flow__text">A home-only Android app gets each update live; the chip’s screen shows a face.</span><span class="hx-flow__chips mono"><span>Android</span><span>Server-Sent Events</span><span>OLED</span></span></li>
+            <li><span class="hx-flow__n mono">01</span><b>Sense</b><span class="hx-flow__text">A sensor notices something: motion, water, light, a door.</span></li>
+            <li><span class="hx-flow__n mono">02</span><b>Decide</b><span class="hx-flow__text">A $10 chip at the edge applies a few simple rules.</span><span class="hx-flow__chips mono"><span>Edge device</span></span></li>
+            <li><span class="hx-flow__n mono">03</span><b>Act</b><span class="hx-flow__text">It switches, alerts or starts something you already own.</span></li>
+            <li><span class="hx-flow__n mono">04</span><b>Tell</b><span class="hx-flow__text">You hear about it only when it matters.</span></li>
           </ol>
         </section>
 
         <section class="hx-read">
-          <p class="hx-read__kick mono">On the bench</p>
-          <h3 class="hx-read__title">AI writes fast. <em>Hardware tells the truth.</em></h3>
-          <div class="hx-notes">
-            <p><b>The Wi-Fi that kept dropping.</b> 40% packet loss on a strong signal: a weak charger couldn’t feed the radio. Lower transmit power: 0% loss.</p>
-            <p><b>The motion that never stopped.</b> Power and ground were swapped at the sensor. Now the chip checks its own wire.</p>
-            <p><b>The screen that said yes and stayed dark.</b> Its power lead sat on a data pin and faked a reply. Now the firmware tries every safe pin pair.</p>
-          </div>
-        </section>
-
-        <section class="hx-read">
-          <p class="hx-read__kick mono">Same pattern, next chores · ideas, not built yet</p>
+          <p class="hx-read__kick mono">Basic automations, real time saved</p>
           <ul class="hx-ideas" role="list">
-            <li><b>Leak sensor</b> under the sink: an alert before the cabinet floods.</li>
-            <li><b>Mailbox switch</b>: “the mail’s here”, and no more wasted trips.</li>
-            <li><b>Planter probe</b>: a small pump, and a note when the tank runs low.</li>
+            <li><b>A robot vacuum</b> that runs once a room has gone quiet.</li>
+            <li><b>A leak sensor</b> under the sink: an alert before the cabinet floods.</li>
+            <li><b>A mailbox switch</b>: “the mail’s here”, and no wasted trips.</li>
+            <li><b>A planter probe</b>: water when it’s dry, a note when the tank runs low.</li>
           </ul>
         </section>
 
-        <ul class="hx-built mono" role="list" aria-label="Built right">
-          <li>Nothing reachable from the internet</li>
-          <li>No passwords or keys in the code</li>
-          <li>Updates over Wi-Fi, with a password</li>
-          <li>CI builds the firmware, app and simulator</li>
-        </ul>
         <div class="hx-more__actions">
           <a class="btn btn--primary btn--sm" href="#contact">Automate something with me <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
         </div>
